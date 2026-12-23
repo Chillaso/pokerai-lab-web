@@ -32,7 +32,7 @@ const RANK = { T: '10', J: 'J', Q: 'Q', K: 'K', A: 'A' }, SUIT = { s: 'picas', h
 const card = (c, cls = '') => c === '?' ? h('span', { class: 'card back ' + cls }) : h('span', { class: `card ${c[1]} ${cls}`, role: 'img', 'aria-label': `${RANK[c[0]] || c[0]} de ${SUIT[c[1]]}` }, h('b', {}, RANK[c[0]] || c[0]), suit(c[1]));
 const two = t => t.match(/../g) || [];
 const mini = t => h('span', { class: 'mini' }, two(t).map(c => card(c)));
-const logo = () => h('span', { class: 'logo' }, suit('s'), 'Sala de póker');
+const logo = () => h('span', { class: 'logo' }, suit('s'), 'pokerai-lab');
 function ask(title, make) {
   const d = h('dialog', {}, h('div', { class: 'in' }));
   const close = () => d.close();
@@ -51,7 +51,7 @@ const stepper = (v, lo, hi, on) => {
 
 // ---------- entrada ----------
 function gate(msg) {
-  document.title = 'Sala de póker';
+  document.title = 'pokerai-lab';
   const code = location.hash.startsWith('#alta=') && location.hash.slice(6), er = h('p', { class: 'err sm', role: 'alert' }, msg || '');
   const f = h('form', { onsubmit: async e => {
     e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; er.textContent = '';
@@ -80,7 +80,7 @@ const PAGES = { mesas: 'Mesas', manos: 'Mis manos', resultados: 'Resultados', cu
 let page = 'mesas', beat;
 async function hall() {
   leave();
-  document.title = 'Sala de póker';
+  document.title = 'pokerai-lab';
   page = PAGES[location.hash.slice(1)] && (location.hash !== '#cuentas' || ME.admin) ? location.hash.slice(1) : 'mesas';
   LOBBY = await api('play/lobby');
   const y = LOBBY.you, body = h('div', {});
@@ -403,7 +403,7 @@ const send = (action, to) => tryIt(async () => {
 })();
 function mine() {
   const y = S.you, x = y && S.seats[y.seat], a = y?.act, el = T.mine;
-  document.title = a ? '¡Te toca! · Sala de póker' : `${S.stake} · Sala de póker`;
+  document.title = a ? '¡Te toca! · pokerai-lab' : `${S.stake} · pokerai-lab`;
   const need = x && S.hand && !S.over ? Math.max(0, ...S.seats.map(s => s.bet || 0)) - (x.bet || 0) : 0;
   const key = JSON.stringify([S.hand, S.turn, !!a, S.over, x?.out, x?.folded, x?.in, x?.wait, x?.stack, y?.add, OPT.bb, need]);
   if (key === T.key) return; T.key = key; T.clockEl = null;
