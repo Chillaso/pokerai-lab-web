@@ -164,7 +164,7 @@ async function handView(el, id, full) {
   for (const a of x.acts) {
     while (st < a.st) { st++; out.append(h('div', { class: 'street' }, ['Preflop', 'Flop', 'Turn', 'River'][st], st > 0 && mini(x.board.slice(0, 4 + 2 * st)))); }
     out.append(h('div', { class: 'move' }, h('b', {}, P[a.p].name), ` ${DID[a.t]}${a.t === 'fold' || a.t === 'check' ? '' : ' ' + eur(a.to ?? a.put)}${a.how ? ` (${a.how})` : ''}`, h('span', { class: 'mut sm' }, ` · bote ${eur(a.pot)}`)));
-    const w = a.why; if (w) out.append(h('p', { class: 'think' }, w.options.filter(o => o.p > .005).sort((p, q) => q.p - p.p).map(o => `${OPTS[o.id]} ${nf(o.p * 100, 0)} %`).join(', ') + `. ${SRC[w.source] || w.source}${w.robots ? ', porque solo quedaban máquinas' : ''}.`));
+    const w = a.why; if (w?.error) out.append(h('p', { class: 'think' }, `El motor falló: ${w.error}`)); else if (w) out.append(h('p', { class: 'think' }, w.options.filter(o => o.p > .005).sort((p, q) => q.p - p.p).map(o => `${OPTS[o.id]} ${nf(o.p * 100, 0)} %`).join(', ') + `. ${SRC[w.source] || w.source}${w.robots ? ', porque solo quedaban máquinas' : ''}.`));
   }
   if (x.board.length > (st > 0 ? 4 + 2 * st : 0)) out.append(h('div', { class: 'street' }, 'Cartas hasta el final', mini(x.board)));
   fill(el, h('h3', {}, `Mano ${x.id}`), h('p', { class: 'sm mut' }, `${x.stake} · ${when(x.ts)} · comisión ${eur(x.rake)}`),
